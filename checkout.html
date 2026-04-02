@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Checkout | Sanford Express Mart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#E8450A;--orange-lt:#FFF3EE;--orange-bd:#FBBFA0;--amber:#F5A623;--green:#1a8c54;--green-lt:#EDFAF3;--green-bd:#A3DFC0;--white:#fff;--off-white:#FAFAF7;--surface:#F4F1ED;--border:#EDECEA;--border2:#E0DDD8;--text-1:#1a1a1a;--text-2:#5a5a5a;--text-3:#999;--text-4:#ccc;--font:'Inter',sans-serif;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 16px rgba(0,0,0,.08)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--off-white);color:var(--text-1);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{cursor:pointer;font-family:var(--font)}
+.container{max-width:1060px;margin:0 auto;padding:0 24px}
+.navbar{background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-weight:800;font-size:16px;color:var(--text-1)}
+.nav-logo em{color:var(--orange);font-style:normal}
+.secure-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);font-weight:500}
+.secure-badge svg{width:14px;height:14px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* STEPS */
+.checkout-steps{background:#fff;border-bottom:1px solid var(--border);padding:16px 0}
+.steps{display:flex;align-items:center;justify-content:center;gap:0}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);font-weight:500;padding:0 20px}
+.step.active{color:var(--orange)}
+.step.done{color:var(--green)}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.step.active .step-num{background:var(--orange);color:#fff}
+.step.done .step-num{background:var(--green);color:#fff}
+.step-sep{width:40px;height:1px;background:var(--border)}
+
+/* LAYOUT */
+.checkout-layout{display:grid;grid-template-columns:1fr 360px;gap:32px;padding:40px 0 80px;align-items:start}
+
+/* FORM */
+.form-section{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;margin-bottom:20px}
+.form-section-title{font-size:16px;font-weight:700;color:var(--text-1);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.form-section-title svg{width:18px;height:18px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.3px}
+.form-input{border:1.5px solid var(--border2);background:#fff;border-radius:var(--radius-md);padding:12px 16px;font-size:14px;color:var(--text-1);outline:none;font-family:var(--font);transition:border-color .2s}
+.form-input:focus{border-color:var(--orange)}
+.form-input::placeholder{color:var(--text-4)}
+.form-select{border:1.5px solid var(--border2);background:#fff;border-radius:var(--radius-md);padding:12px 16px;font-size:14px;color:var(--text-1);outline:none;font-family:var(--font)}
+.form-select:focus{border-color:var(--orange)}
+
+/* PAYMENT METHOD */
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.pay-method{border:1.5px solid var(--border2);border-radius:var(--radius-md);padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.pay-method:hover{border-color:var(--orange-bd)}
+.pay-method.active{border-color:var(--orange);background:var(--orange-lt)}
+.pay-method-icon{font-size:22px;margin-bottom:4px}
+.pay-method-name{font-size:12px;font-weight:600;color:var(--text-2)}
+.pay-method.active .pay-method-name{color:var(--orange)}
+
+/* CARD FIELDS */
+.card-fields{display:none;margin-top:16px}
+.card-fields.show{display:block}
+.card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+
+/* PICKUP INFO */
+.pickup-info{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:var(--radius-lg);padding:16px 20px;display:flex;gap:14px;align-items:center}
+.pickup-info svg{width:20px;height:20px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.pickup-info strong{display:block;font-size:14px;font-weight:700;color:var(--orange);margin-bottom:2px}
+.pickup-info span{font-size:13px;color:var(--text-2)}
+
+/* ORDER SIDEBAR */
+.order-sidebar{}
+.order-summary{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:24px;position:sticky;top:20px;margin-bottom:16px}
+.summary-title{font-size:16px;font-weight:700;margin-bottom:18px}
+.summary-item{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);gap:12px}
+.summary-item:last-child{border-bottom:none}
+.s-name{font-size:13px;font-weight:500}
+.s-qty{font-size:12px;color:var(--text-3)}
+.s-price{font-size:13px;font-weight:700;white-space:nowrap}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:8px;margin-top:16px}
+.summary-row.total{font-size:16px;font-weight:800;color:var(--text-1);border-top:1px solid var(--border);padding-top:14px;margin-top:8px}
+.trust-list{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.trust-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3)}
+.trust-row svg{width:14px;height:14px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* PLACE ORDER BTN */
+.place-order-btn{width:100%;background:var(--orange);color:#fff;border:none;font-size:16px;font-weight:700;padding:18px;border-radius:var(--radius-md);font-family:var(--font);transition:background .2s;margin-top:20px}
+.place-order-btn:hover{background:#d03d08}
+
+/* SUCCESS */
+.success-screen{display:none;min-height:60vh;display:none;align-items:center;justify-content:center;padding:60px 0;text-align:center;flex-direction:column}
+.success-icon{width:72px;height:72px;border-radius:50%;background:var(--green-lt);border:2px solid var(--green-bd);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px}
+.success-title{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.success-sub{font-size:16px;color:var(--text-2);max-width:400px;margin:0 auto 28px}
+.order-num{display:inline-block;background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:var(--radius-md);padding:10px 20px;font-size:14px;font-weight:700;color:var(--orange);margin-bottom:28px}
+
+@media(max-width:860px){.checkout-layout{grid-template-columns:1fr}.order-summary{position:static}}
+@media(max-width:600px){.navbar .container{height:60px}.form-row{grid-template-columns:1fr}.pay-methods{grid-template-columns:1fr 1fr}.card-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">SANFORD <em>EXPRESS</em> MART</a>
+    <div class="secure-badge">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Secure Checkout
+    </div>
+  </div>
+</nav>
+</header>
+
+<div class="checkout-steps">
+  <div class="container">
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div><span>Order</span></div>
+      <div class="step-sep"></div>
+      <div class="step active"><div class="step-num">2</div><span>Checkout</span></div>
+      <div class="step-sep"></div>
+      <div class="step"><div class="step-num">3</div><span>Confirm</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CHECKOUT -->
+<div id="checkoutMain">
+<div class="container">
+  <div class="checkout-layout">
+    <div class="checkout-form">
+
+      <!-- CONTACT -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Contact Information
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="John" id="fname"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Smith" id="lname"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" placeholder="(919) 555-0000" id="phone"/></div>
+          <div class="form-group"><label class="form-label">Email (optional)</label><input class="form-input" type="email" placeholder="john@email.com" id="email"/></div>
+        </div>
+      </div>
+
+      <!-- PICKUP / DELIVERY -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Pickup Details
+        </div>
+        <div class="pickup-info">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong>Pickup Location</strong>
+            <span>2526 White Hill Rd, Sanford, NC 27330 · Ready in ~15 minutes</span>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="form-group"><label class="form-label">Preferred Pickup Time</label>
+            <select class="form-select" style="width:100%">
+              <option>As soon as possible (~15 min)</option>
+              <option>In 30 minutes</option>
+              <option>In 1 hour</option>
+              <option>Custom time</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Payment Method
+        </div>
+        <div class="pay-methods">
+          <div class="pay-method active" onclick="selectPay(this,'card')"><div class="pay-method-icon">💳</div><div class="pay-method-name">Credit / Debit</div></div>
+          <div class="pay-method" onclick="selectPay(this,'apple')"><div class="pay-method-icon">🍎</div><div class="pay-method-name">Apple Pay</div></div>
+          <div class="pay-method" onclick="selectPay(this,'cash')"><div class="pay-method-icon">💵</div><div class="pay-method-name">Pay at Pickup</div></div>
+        </div>
+
+        <div class="card-fields show" id="cardFields">
+          <div class="form-row full">
+            <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardnum" oninput="formatCard(this)"/></div>
+          </div>
+          <div class="card-row">
+            <div class="form-group"><label class="form-label">Cardholder Name</label><input class="form-input" type="text" placeholder="John Smith"/></div>
+            <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" type="text" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/></div>
+            <div class="form-group"><label class="form-label">CVV</label><input class="form-input" type="text" placeholder="123" maxlength="4"/></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;background:var(--green-lt);border:1px solid var(--green-bd);border-radius:var(--radius-sm)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span style="font-size:12px;color:var(--text-2)">Your card information is encrypted and secure. We never store card details.</span>
+          </div>
+        </div>
+
+        <div id="cashNotice" style="display:none;margin-top:14px;background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:var(--radius-md);padding:14px 16px;font-size:13px;color:var(--text-2)">
+          <strong style="color:var(--orange)">Pay at Pickup</strong> — Your order will be reserved and ready when you arrive. Payment accepted in cash, card, or Apple Pay at the counter.
+        </div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Promo Code
+        </div>
+        <div style="display:flex;gap:10px">
+          <input class="form-input" type="text" placeholder="Enter promo code" style="flex:1" id="promoInput"/>
+          <button onclick="applyPromo()" style="background:var(--surface);border:1.5px solid var(--border2);color:var(--text-1);font-size:13px;font-weight:600;padding:0 20px;border-radius:var(--radius-md);white-space:nowrap">Apply</button>
+        </div>
+        <div id="promoMsg" style="margin-top:8px;font-size:12px;display:none"></div>
+      </div>
+
+      <button class="place-order-btn" onclick="placeOrder()">Place Order → Confirm Pickup</button>
+      <p style="text-align:center;font-size:12px;color:var(--text-3);margin-top:12px">By placing your order you agree to our <a href="#" style="color:var(--orange)">Terms of Service</a> and <a href="#" style="color:var(--orange)">Privacy Policy</a>.</p>
+    </div>
+
+    <aside class="order-sidebar">
+      <div class="order-summary">
+        <div class="summary-title">Order Summary</div>
+        <div id="sidebarItems"><div style="text-align:center;padding:20px;color:var(--text-3);font-size:13px">Loading your cart...</div></div>
+        <div class="summary-row"><span>Subtotal</span><span id="co-sub">$0.00</span></div>
+        <div class="summary-row"><span id="co-fee-label">Pickup fee</span><span id="co-fee" style="color:var(--green)">Free</span></div>
+        <div id="co-promo-row" style="display:none;justify-content:space-between;font-size:13px;color:var(--green);margin-bottom:8px"><span>Promo discount</span><span id="co-promo-val">-$0.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="co-total">$0.00</span></div>
+        <div class="trust-list">
+          <div class="trust-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Ready in 15 minutes</div>
+          <div class="trust-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>No account required</div>
+          <div class="trust-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Encrypted & secure payment</div>
+          <div class="trust-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Text confirmation sent instantly</div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:20px;text-align:center">
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">Need help?</div>
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">Call us and we'll take your order over the phone.</div>
+        <a href="tel:9198884949" style="display:inline-flex;align-items:center;gap:7px;background:var(--orange-lt);border:1px solid var(--orange-bd);color:var(--orange);font-size:13px;font-weight:700;padding:10px 18px;border-radius:100px">(919) 888-4949</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div id="successScreen" style="display:none">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:center;padding:80px 0;flex-direction:column;text-align:center">
+      <div class="success-icon">✓</div>
+      <h1 class="success-title">Order Confirmed!</h1>
+      <p class="success-sub">Thank you! Your order is being prepared. You'll receive a text message when it's ready for pickup.</p>
+      <div class="order-num" id="orderNum">Order #SEM-0000</div>
+      <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:var(--radius-xl);padding:24px 32px;max-width:400px;margin-bottom:32px">
+        <div style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:8px">Pickup Location</div>
+        <div style="font-size:14px;color:var(--text-2)">2526 White Hill Rd<br>Sanford, NC 27330<br><br><strong>Ready in: ~15 minutes</strong></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a href="index.html" class="btn-primary">Back to Home</a>
+        <a href="shop.html" class="btn-secondary">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DELIVERY_FEE=3.99;
+const sampleItems=[
+  {id:1,name:"Energy Drink 2-Pack",price:4.00},
+  {id:2,name:"Road Trip Snack Pack",price:5.99},
+  {id:7,name:"Lays Chips Family Bag",price:2.49},
+];
+let promoDiscount=0;
+
+function loadCart(){
+  let cart,method;
+  try{cart=JSON.parse(localStorage.getItem('sem_cart')||'{}');method=localStorage.getItem('sem_method')||'pickup'}catch(e){cart={};method='pickup'}
+  const allItems=[
+    {id:1,name:"Energy Drink 2-Pack",price:4.00},
+    {id:2,name:"Road Trip Snack Pack",price:5.99},
+    {id:3,name:"Propane Tank Refill",price:14.99},
+    {id:4,name:"Water 24-Pack",price:5.99},
+    {id:5,name:"Whole Milk Gallon",price:4.29},
+    {id:6,name:"Coca-Cola 6-Pack",price:5.49},
+    {id:7,name:"Lays Chips Family Bag",price:2.49},
+    {id:8,name:"Eggs – 12 Count",price:3.49},
+  ];
+  const keys=Object.keys(cart);
+  let sub=0;
+  const el=document.getElementById('sidebarItems');
+  if(!keys.length){
+    el.innerHTML='<div style="padding:16px 0;text-align:center;color:var(--text-3);font-size:13px">No items in cart.<br><a href="order.html" style="color:var(--orange)">Add items →</a></div>';
+  }else{
+    el.innerHTML=keys.map(id=>{
+      const item=allItems.find(i=>i.id==id)||{name:'Item',price:0};
+      sub+=item.price*(cart[id]||1);
+      return `<div class="summary-item"><div><div class="s-name">${item.name}</div><div class="s-qty">Qty: ${cart[id]}</div></div><div class="s-price">$${(item.price*(cart[id]||1)).toFixed(2)}</div></div>`;
+    }).join('');
+  }
+  const fee=method==='delivery'?DELIVERY_FEE:0;
+  document.getElementById('co-sub').textContent='$'+sub.toFixed(2);
+  document.getElementById('co-fee').textContent=fee?'$'+fee.toFixed(2):'Free';
+  document.getElementById('co-fee').style.color=fee?'var(--text-1)':'var(--green)';
+  document.getElementById('co-fee-label').textContent=method==='delivery'?'Delivery fee':'Pickup fee';
+  document.getElementById('co-total').textContent='$'+(sub+fee-promoDiscount).toFixed(2);
+}
+loadCart();
+
+function selectPay(el,type){
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cardFields').classList.toggle('show',type==='card');
+  document.getElementById('cashNotice').style.display=type==='cash'?'block':'none';
+}
+
+function formatCard(input){
+  let v=input.value.replace(/\D/g,'').substring(0,16);
+  input.value=v.match(/.{1,4}/g)?.join(' ')||v;
+}
+function formatExpiry(input){
+  let v=input.value.replace(/\D/g,'');
+  if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,4);
+  input.value=v;
+}
+
+function applyPromo(){
+  const code=document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg=document.getElementById('promoMsg');
+  const row=document.getElementById('co-promo-row');
+  msg.style.display='block';
+  if(code==='SAVE10'){
+    promoDiscount=1.50;
+    msg.style.color='var(--green)';msg.textContent='✓ Promo applied! $1.50 off your order.';
+    row.style.display='flex';document.getElementById('co-promo-val').textContent='-$1.50';
+    loadCart();
+  }else if(code==='WELCOME'){
+    promoDiscount=2.00;
+    msg.style.color='var(--green)';msg.textContent='✓ Welcome discount! $2.00 off applied.';
+    row.style.display='flex';document.getElementById('co-promo-val').textContent='-$2.00';
+    loadCart();
+  }else{
+    msg.style.color='var(--orange)';msg.textContent='✗ Invalid promo code. Try SAVE10 or WELCOME.';
+    promoDiscount=0;row.style.display='none';loadCart();
+  }
+}
+
+function placeOrder(){
+  const fname=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!fname){document.getElementById('fname').focus();document.getElementById('fname').style.borderColor='var(--orange)';return}
+  if(!phone){document.getElementById('phone').focus();document.getElementById('phone').style.borderColor='var(--orange)';return}
+  localStorage.removeItem('sem_cart');
+  document.getElementById('checkoutMain').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+  document.getElementById('orderNum').textContent='Order #SEM-'+Math.floor(1000+Math.random()*9000);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function btn(label,primary){return primary?`<a href="index.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:700;padding:13px 26px;border-radius:100px">${label}</a>`:`<a href="shop.html" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--text-1);border:1.5px solid var(--border2);font-size:14px;font-weight:500;padding:12px 24px;border-radius:100px">${label}</a>`}
+</script>
+</body>
+</html>

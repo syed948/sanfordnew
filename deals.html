@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deals | Sanford Express Mart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#E8450A;--orange-lt:#FFF3EE;--orange-bd:#FBBFA0;--amber:#F5A623;--green:#1a8c54;--green-lt:#EDFAF3;--green-bd:#A3DFC0;--white:#fff;--off-white:#FAFAF7;--surface:#F4F1ED;--border:#EDECEA;--border2:#E0DDD8;--text-1:#1a1a1a;--text-2:#5a5a5a;--text-3:#999;--text-4:#ccc;--font:'Inter',sans-serif;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 16px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--off-white);color:var(--text-1);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}a{text-decoration:none;color:inherit}button{cursor:pointer;font-family:var(--font)}ul{list-style:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn-primary{background:var(--orange);color:#fff;border:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#d03d08;transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--text-1);border:1.5px solid var(--border2);font-size:14px;font-weight:500;padding:11px 22px;border-radius:100px;transition:border-color .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--orange)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.8px;text-transform:uppercase}
+.tag-red{background:var(--orange-lt);color:var(--orange);border:1px solid var(--orange-bd)}
+.tag-green{background:var(--green-lt);color:var(--green);border:1px solid var(--green-bd)}
+.tag-amber{background:#FFF8ED;color:#B87A10;border:1px solid #F5D68A}
+.ann{background:var(--orange);padding:9px 0;overflow:hidden;white-space:nowrap}
+.ann .track{display:inline-flex;gap:48px;animation:marquee 22s linear infinite}
+.ann .track span{font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.4px;display:flex;align-items:center;gap:10px}
+.ann .track span::after{content:'';width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.45)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.navbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav-logo{font-weight:800;font-size:16px;color:var(--text-1);white-space:nowrap;flex-shrink:0}
+.nav-logo em{color:var(--orange);font-style:normal}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:13px;color:var(--text-2);padding:6px 12px;border-radius:var(--radius-sm);transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);background:var(--orange-lt)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.open-pill{display:flex;align-items:center;gap:5px;background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:100px;padding:5px 13px;font-size:11px;color:var(--orange);font-weight:600}
+.open-dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text-1);border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:#fff;z-index:999;padding:100px 32px 32px;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:22px;font-weight:700;color:var(--text-1);padding:12px 0;border-bottom:1px solid var(--border)}
+.mobile-close{position:absolute;top:20px;right:20px;background:var(--surface);border:none;width:40px;height:40px;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);margin-bottom:16px}
+.breadcrumb a{color:var(--text-3)}.breadcrumb a:hover{color:var(--orange)}.breadcrumb span{color:var(--text-4)}
+
+/* PAGE HERO */
+.page-hero{background:var(--orange);padding:56px 0;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.06)}
+.page-hero::after{content:'';position:absolute;right:120px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.page-hero .breadcrumb{color:rgba(255,255,255,.6)}
+.page-hero .breadcrumb a{color:rgba(255,255,255,.6)}
+.page-hero .breadcrumb a:hover{color:#fff}
+.page-hero .breadcrumb span{color:rgba(255,255,255,.35)}
+.page-hero h1{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.5px;color:#fff;margin-bottom:8px}
+.page-hero h1 em{color:rgba(255,255,255,.65);font-style:italic}
+.page-hero p{font-size:15px;color:rgba(255,255,255,.75);max-width:500px}
+
+/* COUNTDOWN */
+.countdown-band{background:#fff;border-bottom:1px solid var(--border);padding:20px 0}
+.countdown-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.countdown-label{font-size:13px;font-weight:600;color:var(--text-2)}
+.countdown-timer{display:flex;align-items:center;gap:8px}
+.timer-block{background:var(--orange);color:#fff;border-radius:var(--radius-sm);padding:8px 12px;text-align:center;min-width:52px}
+.timer-num{font-size:22px;font-weight:800;line-height:1;display:block}
+.timer-lbl{font-size:9px;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-top:2px;display:block}
+.timer-sep{font-size:22px;font-weight:800;color:var(--orange)}
+
+/* FEATURED DEAL */
+.featured-deal{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;margin:40px 0;box-shadow:var(--shadow-md)}
+.featured-img{height:340px;object-fit:cover;width:100%}
+.featured-body{padding:40px 40px;display:flex;flex-direction:column;justify-content:center}
+.featured-tag{margin-bottom:14px}
+.featured-name{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--text-1);margin-bottom:10px}
+.featured-desc{font-size:15px;color:var(--text-2);line-height:1.65;margin-bottom:24px}
+.featured-price{display:flex;align-items:baseline;gap:10px;margin-bottom:24px}
+.featured-price-new{font-size:36px;font-weight:800;color:var(--orange)}
+.featured-price-old{font-size:16px;color:var(--text-4);text-decoration:line-through}
+.featured-save{font-size:12px;font-weight:700;color:var(--green);background:var(--green-lt);padding:3px 10px;border-radius:100px;border:1px solid var(--green-bd)}
+
+/* DEALS GRID */
+.deals-section{padding:0 0 80px}
+.deals-section-title{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:24px;margin-top:48px;display:flex;align-items:center;gap:12px}
+.deals-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.deals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.deal-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .2s}
+.deal-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--orange-bd)}
+.deal-img{height:185px;width:100%;object-fit:cover;display:block}
+.deal-body{padding:16px 18px 20px}
+.deal-name{font-size:16px;font-weight:700;color:var(--text-1);margin:8px 0 5px}
+.deal-desc{font-size:12px;color:var(--text-3);margin-bottom:14px;line-height:1.5}
+.deal-footer{display:flex;align-items:center;justify-content:space-between}
+.deal-price{font-size:20px;font-weight:800;color:var(--orange)}
+.deal-orig{font-size:12px;color:var(--text-4);text-decoration:line-through;margin-left:5px}
+.add-btn{background:var(--orange);color:#fff;border:none;font-size:12px;font-weight:700;padding:9px 18px;border-radius:100px;transition:background .2s;font-family:var(--font)}
+.add-btn:hover{background:#d03d08}
+
+/* BUNDLES */
+.bundles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.bundle-card{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:var(--radius-xl);padding:28px;display:flex;gap:20px;align-items:center}
+.bundle-img{width:90px;height:90px;border-radius:var(--radius-lg);object-fit:cover;flex-shrink:0}
+.bundle-info{}
+.bundle-name{font-size:16px;font-weight:700;color:var(--text-1);margin-bottom:4px}
+.bundle-desc{font-size:13px;color:var(--text-2);margin-bottom:12px;line-height:1.4}
+.bundle-footer{display:flex;align-items:center;gap:12px}
+.bundle-price{font-size:20px;font-weight:800;color:var(--orange)}
+.bundle-orig{font-size:12px;color:var(--text-3);text-decoration:line-through}
+
+/* SMS STRIP */
+.sms-strip{background:var(--off-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0}
+.sms-strip-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.sms-text h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.sms-text p{font-size:14px;color:var(--text-2)}
+.sms-form{display:flex;gap:10px}
+.sms-input{border:1.5px solid var(--border2);background:#fff;border-radius:100px;padding:12px 20px;font-size:14px;color:var(--text-1);outline:none;font-family:var(--font);width:260px}
+.sms-input:focus{border-color:var(--orange)}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--border);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-weight:800;font-size:16px;margin-bottom:12px}
+.footer-logo em{color:var(--orange);font-style:normal}
+.footer-desc{font-size:13px;color:var(--text-3);line-height:1.7;margin-bottom:16px}
+.footer-address{font-size:12px;color:var(--text-4);line-height:1.9}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-4);margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:13px;color:var(--text-3)}
+.footer-col ul a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text-4)}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:860px){.featured-deal{grid-template-columns:1fr}.featured-img{height:220px}.deals-grid{grid-template-columns:1fr 1fr}.bundles-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:600px){.nav-links,.nav-right .open-pill,.nav-right .btn-secondary{display:none}.hamburger{display:flex}.navbar .container{height:60px}.deals-grid{grid-template-columns:1fr}.sms-form{flex-direction:column;width:100%}.sms-input{width:100%}.sms-strip-inner{flex-direction:column;align-items:flex-start}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ann"><div class="track"><span>Today: 2 Energy Drinks $4.00</span><span>Propane Refills Available</span><span>Snack Pack Bundle $5.99</span><span>Open 7 Days</span><span>Pickup in 15 Min</span><span>Today: 2 Energy Drinks $4.00</span><span>Propane Refills Available</span><span>Snack Pack Bundle $5.99</span><span>Open 7 Days</span><span>Pickup in 15 Min</span></div></div>
+<header>
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">SANFORD <em>EXPRESS</em> MART</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="deals.html" class="active">Deals</a></li><li><a href="order.html">Order Online</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="open-pill"><div class="open-dot"></div>Open Now</div>
+      <a href="order.html" class="btn-primary">Order Pickup</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+</header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" id="mobileClose">✕</button><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="deals.html">Deals</a><a href="order.html">Order Online</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><strong style="color:#fff">Deals</strong></div>
+    <h1>Today's <em>Best Offers</em></h1>
+    <p>Fresh deals every week on snacks, beverages, propane, and bundles. Don't miss out — some offers are for today only.</p>
+  </div>
+</section>
+
+<div class="countdown-band">
+  <div class="container">
+    <div class="countdown-inner">
+      <div class="countdown-label">⚡ Today's deals expire in:</div>
+      <div class="countdown-timer">
+        <div class="timer-block"><span class="timer-num" id="th">00</span><span class="timer-lbl">Hours</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block"><span class="timer-num" id="tm">00</span><span class="timer-lbl">Mins</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block"><span class="timer-num" id="ts">00</span><span class="timer-lbl">Secs</span></div>
+      </div>
+      <a href="order.html" class="btn-primary" style="font-size:13px;padding:10px 20px">Order Now Before It Expires →</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="featured-deal fade-up">
+    <img class="featured-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=700&q=80" alt="Energy Drink Deal"/>
+    <div class="featured-body">
+      <div class="featured-tag"><span class="tag tag-red">⚡ Today Only — Featured Deal</span></div>
+      <div class="featured-name">Energy Drink 2-Pack</div>
+      <div class="featured-desc">Monster, Red Bull, or Celsius — pick any two. This is our best-seller deal of the week. While supplies last, in-store and online.</div>
+      <div class="featured-price">
+        <span class="featured-price-new">$4.00</span>
+        <span class="featured-price-old">$5.98</span>
+        <span class="featured-save">Save $1.98</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="order.html" class="btn-primary">Order Pickup Now</a>
+        <a href="shop.html" class="btn-secondary">Browse All Drinks</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="deals-section">
+    <div class="deals-section-title">Daily Deals</div>
+    <div class="deals-grid">
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=500&q=75" alt="Chips"/>
+        <div class="deal-body">
+          <span class="tag tag-red">Today Only</span>
+          <div class="deal-name">Lays Family Bag</div>
+          <div class="deal-desc">Any flavor. Classic, BBQ, Sour Cream.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$2.99</span><span class="deal-orig">$4.29</span></div><button class="add-btn" onclick="window.location='order.html'">Order Now</button></div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=75" alt="Milk"/>
+        <div class="deal-body">
+          <span class="tag tag-amber">This Week</span>
+          <div class="deal-name">Whole Milk Gallon</div>
+          <div class="deal-desc">Fresh daily delivery. Always cold.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$3.79</span><span class="deal-orig">$4.79</span></div><button class="add-btn" onclick="window.location='order.html'">Order Now</button></div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=500&q=75" alt="Propane"/>
+        <div class="deal-body">
+          <span class="tag tag-green">This Week</span>
+          <div class="deal-name">Propane Tank Refill</div>
+          <div class="deal-desc">20 lb refill. Fill your own tank on-site.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$14.99</span><span class="deal-orig">$18.00</span></div><button class="add-btn" onclick="window.location='contact.html'">Reserve</button></div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500&q=75" alt="Soda"/>
+        <div class="deal-body">
+          <span class="tag tag-amber">Weekend Only</span>
+          <div class="deal-name">Coca-Cola 6-Pack</div>
+          <div class="deal-desc">12 oz cans. Classic or Zero Sugar.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$4.49</span><span class="deal-orig">$6.29</span></div><button class="add-btn" onclick="window.location='order.html'">Order Now</button></div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=500&q=75" alt="Eggs"/>
+        <div class="deal-body">
+          <span class="tag tag-red">Today Only</span>
+          <div class="deal-name">Eggs – 12 Count</div>
+          <div class="deal-desc">Grade A Large. Fresh and in stock.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$2.99</span><span class="deal-orig">$4.29</span></div><button class="add-btn" onclick="window.location='order.html'">Order Now</button></div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-img" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&q=75" alt="Gatorade"/>
+        <div class="deal-body">
+          <span class="tag tag-green">Loyalty Deal</span>
+          <div class="deal-name">Gatorade 3-Pack</div>
+          <div class="deal-desc">32oz. Assorted flavors. Great value.</div>
+          <div class="deal-footer"><div style="display:flex;align-items:baseline;gap:5px"><span class="deal-price">$5.99</span><span class="deal-orig">$7.50</span></div><button class="add-btn" onclick="window.location='order.html'">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deals-section-title" style="margin-top:56px">Bundle Deals</div>
+    <div class="bundles-grid">
+      <div class="bundle-card fade-up">
+        <img class="bundle-img" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=200&q=75" alt="Road Trip Pack"/>
+        <div class="bundle-info">
+          <div class="bundle-name">Road Trip Pack</div>
+          <div class="bundle-desc">Chips + energy drink + candy + gum. Everything for the road.</div>
+          <div class="bundle-footer"><span class="bundle-price">$5.99</span><span class="bundle-orig">$8.50</span><a href="order.html" class="btn-primary" style="font-size:12px;padding:9px 18px">Order Bundle</a></div>
+        </div>
+      </div>
+      <div class="bundle-card fade-up">
+        <img class="bundle-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=200&q=75" alt="Morning Starter"/>
+        <div class="bundle-info">
+          <div class="bundle-name">Morning Starter Pack</div>
+          <div class="bundle-desc">Coffee + eggs + bread + OJ. Start your day right.</div>
+          <div class="bundle-footer"><span class="bundle-price">$8.99</span><span class="bundle-orig">$12.50</span><a href="order.html" class="btn-primary" style="font-size:12px;padding:9px 18px">Order Bundle</a></div>
+        </div>
+      </div>
+      <div class="bundle-card fade-up">
+        <img class="bundle-img" src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=200&q=75" alt="Game Night Pack"/>
+        <div class="bundle-info">
+          <div class="bundle-name">Game Night Pack</div>
+          <div class="bundle-desc">Soda 6-pack + chips + dip + candy. Perfect for the crew.</div>
+          <div class="bundle-footer"><span class="bundle-price">$11.99</span><span class="bundle-orig">$16.00</span><a href="order.html" class="btn-primary" style="font-size:12px;padding:9px 18px">Order Bundle</a></div>
+        </div>
+      </div>
+      <div class="bundle-card fade-up">
+        <img class="bundle-img" src="https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=200&q=75" alt="Essentials Pack"/>
+        <div class="bundle-info">
+          <div class="bundle-name">Home Essentials Pack</div>
+          <div class="bundle-desc">Toilet paper + paper towels + soap + sanitizer.</div>
+          <div class="bundle-footer"><span class="bundle-price">$14.99</span><span class="bundle-orig">$20.00</span><a href="order.html" class="btn-primary" style="font-size:12px;padding:9px 18px">Order Bundle</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sms-strip">
+  <div class="container">
+    <div class="sms-strip-inner">
+      <div class="sms-text">
+        <h3>Never Miss a Deal</h3>
+        <p>Get weekly offers sent straight to your phone every Monday morning.</p>
+      </div>
+      <form class="sms-form" onsubmit="handleSMS(event)">
+        <input class="sms-input" type="tel" placeholder="Your mobile number"/>
+        <button type="submit" class="btn-primary">Get Deals via SMS</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">SANFORD <em>EXPRESS</em> MART</div><p class="footer-desc">Your neighborhood convenience store in Sanford, NC. Open 7 days a week.</p><div class="footer-address">2526 White Hill Rd, Sanford, NC 27330<br>(919) 888-4949</div></div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">Snacks</a></li><li><a href="shop.html">Beverages</a></li><li><a href="shop.html">Grocery</a></li><li><a href="shop.html">Propane</a></li></ul></div>
+      <div class="footer-col"><h4>Info</h4><ul><li><a href="about.html">About Us</a></li><li><a href="deals.html">Deals</a></li><li><a href="order.html">Order Online</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Hours</h4><ul><li><a href="contact.html">Mon–Fri: 7am–10pm</a></li><li><a href="contact.html">Sat–Sun: 8am–9pm</a></li><li><a href="contact.html" style="color:var(--orange)">● Open Now</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 Sanford Express Mart.</div><div class="footer-copy">Privacy Policy · Terms</div></div>
+  </div>
+</footer>
+<script>
+function countdown(){
+  const now=new Date();const midnight=new Date(now);midnight.setHours(23,59,59,999);
+  const diff=midnight-now;
+  const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  document.getElementById('th').textContent=String(h).padStart(2,'0');
+  document.getElementById('tm').textContent=String(m).padStart(2,'0');
+  document.getElementById('ts').textContent=String(s).padStart(2,'0');
+}
+countdown();setInterval(countdown,1000);
+function handleSMS(e){e.preventDefault();const btn=e.target.querySelector('button');btn.textContent='✓ Subscribed!';btn.style.background='#1a8c54';setTimeout(()=>{btn.textContent='Get Deals via SMS';btn.style.background='';e.target.reset()},3000)}
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+const ham=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu'),mc=document.getElementById('mobileClose');
+ham.addEventListener('click',()=>{mm.classList.toggle('open');ham.classList.toggle('active');document.body.style.overflow=mm.classList.contains('open')?'hidden':''});
+mc.addEventListener('click',()=>{mm.classList.remove('open');ham.classList.remove('active');document.body.style.overflow=''});
+</script>
+</body>
+</html>

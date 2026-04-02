@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Order Online | Sanford Express Mart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#E8450A;--orange-lt:#FFF3EE;--orange-bd:#FBBFA0;--amber:#F5A623;--green:#1a8c54;--green-lt:#EDFAF3;--green-bd:#A3DFC0;--white:#fff;--off-white:#FAFAF7;--surface:#F4F1ED;--border:#EDECEA;--border2:#E0DDD8;--text-1:#1a1a1a;--text-2:#5a5a5a;--text-3:#999;--text-4:#ccc;--font:'Inter',sans-serif;--radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 16px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--off-white);color:var(--text-1);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}a{text-decoration:none;color:inherit}button{cursor:pointer;font-family:var(--font)}ul{list-style:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn-primary{background:var(--orange);color:#fff;border:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:100px;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#d03d08;transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--text-1);border:1.5px solid var(--border2);font-size:14px;font-weight:500;padding:11px 22px;border-radius:100px;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--orange)}
+.ann{background:var(--orange);padding:9px 0;overflow:hidden;white-space:nowrap}
+.ann .track{display:inline-flex;gap:48px;animation:marquee 22s linear infinite}
+.ann .track span{font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.4px;display:flex;align-items:center;gap:10px}
+.ann .track span::after{content:'';width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.45)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.navbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav-logo{font-weight:800;font-size:16px;color:var(--text-1);white-space:nowrap;flex-shrink:0}
+.nav-logo em{color:var(--orange);font-style:normal}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:13px;color:var(--text-2);padding:6px 12px;border-radius:var(--radius-sm);transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);background:var(--orange-lt)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.open-pill{display:flex;align-items:center;gap:5px;background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:100px;padding:5px 13px;font-size:11px;color:var(--orange);font-weight:600}
+.open-dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text-1);border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:#fff;z-index:999;padding:100px 32px 32px;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:22px;font-weight:700;color:var(--text-1);padding:12px 0;border-bottom:1px solid var(--border)}
+.mobile-close{position:absolute;top:20px;right:20px;background:var(--surface);border:none;width:40px;height:40px;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);margin-bottom:16px}
+.breadcrumb a{color:var(--text-3)}.breadcrumb a:hover{color:var(--orange)}.breadcrumb span{color:var(--text-4)}
+.page-hero{background:var(--orange-lt);border-bottom:1px solid var(--orange-bd);padding:48px 0}
+.page-hero h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.page-hero h1 em{color:var(--orange);font-style:normal}
+.page-hero p{font-size:15px;color:var(--text-2);max-width:520px}
+
+/* METHOD TOGGLE */
+.method-toggle{display:flex;background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:6px;gap:4px;margin-top:24px;max-width:360px}
+.method-btn{flex:1;padding:10px 20px;border-radius:var(--radius-lg);font-size:14px;font-weight:600;border:none;background:transparent;color:var(--text-2);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.method-btn.active{background:var(--orange);color:#fff}
+.method-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ORDER LAYOUT */
+.order-layout{display:grid;grid-template-columns:1fr 380px;gap:32px;padding:40px 0 80px;align-items:start}
+.order-main{}
+
+/* QUICK PICKS */
+.section-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;display:block}
+.section-title{font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.4px;margin-bottom:24px}
+.section-title em{color:var(--orange);font-style:normal}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:40px}
+.quick-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;gap:14px;padding:14px;align-items:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.quick-card:hover{border-color:var(--orange-bd);box-shadow:var(--shadow-md)}
+.quick-img{width:72px;height:72px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0}
+.quick-info{}
+.quick-name{font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px}
+.quick-price{font-size:16px;font-weight:800;color:var(--orange)}
+.quick-add{margin-left:auto;background:var(--orange);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.quick-add:hover{background:#d03d08}
+
+/* SPECIAL REQUEST */
+.special-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:24px;margin-bottom:24px}
+.special-card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.special-card p{font-size:13px;color:var(--text-3);margin-bottom:16px}
+.special-textarea{width:100%;border:1.5px solid var(--border2);border-radius:var(--radius-md);padding:12px 16px;font-size:14px;font-family:var(--font);color:var(--text-1);resize:vertical;min-height:80px;outline:none}
+.special-textarea:focus{border-color:var(--orange)}
+
+/* ORDER SUMMARY */
+.order-summary{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:24px;position:sticky;top:88px}
+.summary-title{font-size:17px;font-weight:700;margin-bottom:20px}
+.summary-items{min-height:80px;margin-bottom:20px}
+.summary-empty{text-align:center;padding:24px 0;color:var(--text-3);font-size:13px}
+.summary-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.summary-item:last-child{border-bottom:none}
+.s-item-name{font-size:13px;font-weight:500;color:var(--text-1)}
+.s-item-qty{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px;margin-top:3px}
+.s-qty-btn{background:var(--surface);border:none;width:20px;height:20px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center}
+.s-item-price{font-size:14px;font-weight:700;color:var(--text-1);white-space:nowrap}
+.summary-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:8px}
+.summary-row.total{font-size:16px;font-weight:800;color:var(--text-1);border-top:1px solid var(--border);padding-top:12px;margin-top:4px}
+
+/* DELIVERY NOTICE */
+.delivery-notice{background:var(--orange-lt);border:1px solid var(--orange-bd);border-radius:var(--radius-md);padding:12px 16px;font-size:13px;color:var(--text-2);margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.delivery-notice strong{color:var(--orange)}
+
+.checkout-btn{width:100%;background:var(--orange);color:#fff;border:none;font-size:15px;font-weight:700;padding:16px;border-radius:var(--radius-md);font-family:var(--font);transition:background .2s;margin-top:16px}
+.checkout-btn:hover{background:#d03d08}
+.checkout-btn:disabled{background:var(--text-4);cursor:not-allowed}
+.pay-icons{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.pay-icon{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 12px;font-size:11px;font-weight:600;color:var(--text-2)}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--border);padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-weight:800;font-size:16px;margin-bottom:12px}.footer-logo em{color:var(--orange);font-style:normal}
+.footer-desc{font-size:13px;color:var(--text-3);line-height:1.7;margin-bottom:16px}
+.footer-address{font-size:12px;color:var(--text-4);line-height:1.9}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-4);margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:13px;color:var(--text-3)}.footer-col ul a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text-4)}
+
+@media(max-width:900px){.order-layout{grid-template-columns:1fr}.order-summary{position:static}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:600px){.nav-links,.nav-right .open-pill,.nav-right .btn-secondary{display:none}.hamburger{display:flex}.navbar .container{height:60px}.quick-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ann"><div class="track"><span>Today: 2 Energy Drinks $4.00</span><span>Propane Refills Available</span><span>Snack Pack Bundle $5.99</span><span>Open 7 Days</span><span>Pickup in 15 Min</span><span>Today: 2 Energy Drinks $4.00</span><span>Propane Refills Available</span><span>Snack Pack Bundle $5.99</span><span>Open 7 Days</span><span>Pickup in 15 Min</span></div></div>
+<header>
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">SANFORD <em>EXPRESS</em> MART</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="deals.html">Deals</a></li><li><a href="order.html" class="active">Order Online</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="open-pill"><div class="open-dot"></div>Open Now</div>
+      <a href="tel:9198884949" class="btn-secondary" style="font-size:13px;padding:9px 18px">Call Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+</header>
+<div class="mobile-menu" id="mobileMenu"><button class="mobile-close" id="mobileClose">✕</button><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="deals.html">Deals</a><a href="order.html">Order Online</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><strong>Order Online</strong></div>
+    <h1>Order <em>Pickup or Delivery</em></h1>
+    <p>Add your items below, select pickup or delivery, and we'll have everything ready fast. No account needed.</p>
+    <div class="method-toggle">
+      <button class="method-btn active" id="pickupBtn" onclick="setMethod('pickup')">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Pickup (Free)
+      </button>
+      <button class="method-btn" id="deliveryBtn" onclick="setMethod('delivery')">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Delivery ($3.99)
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="order-layout">
+    <div class="order-main">
+      <span class="section-label">Popular Items</span>
+      <h2 class="section-title">Quick <em>Add to Order</em></h2>
+      <div class="quick-grid" id="quickGrid"></div>
+
+      <div class="special-card">
+        <h3>Special Instructions</h3>
+        <p>Any substitutions, preferences, or notes for the store?</p>
+        <textarea class="special-textarea" placeholder="e.g. Please bag items separately, no receipt needed..."></textarea>
+      </div>
+
+      <div style="background:var(--green-lt);border:1px solid var(--green-bd);border-radius:var(--radius-xl);padding:20px 24px;display:flex;gap:14px;align-items:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <strong style="font-size:14px;color:var(--green)">Pickup ready in ~15 minutes</strong>
+          <div style="font-size:13px;color:var(--text-2);margin-top:2px">We'll send a text to (919) 888-4949 when your order is confirmed. Pick up at 2526 White Hill Rd.</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="order-summary">
+      <div class="summary-title">Your Order</div>
+      <div class="summary-items" id="summaryItems">
+        <div class="summary-empty">No items yet.<br>Add something above!</div>
+      </div>
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="summary-row"><span id="deliveryLabel">Pickup fee</span><span id="deliveryFee" style="color:var(--green)">Free</span></div>
+      <div class="summary-row total"><span>Total</span><span id="orderTotal">$0.00</span></div>
+      <div class="delivery-notice" id="pickupNotice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><strong>Pickup at 2526 White Hill Rd</strong> — Ready in ~15 minutes after placing your order.</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="goCheckout()">Review &amp; Checkout →</button>
+      <div class="pay-icons">
+        <span class="pay-icon">Visa</span>
+        <span class="pay-icon">Mastercard</span>
+        <span class="pay-icon">Apple Pay</span>
+        <span class="pay-icon">Cash</span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">SANFORD <em>EXPRESS</em> MART</div><p class="footer-desc">Your neighborhood convenience store in Sanford, NC. Open 7 days a week.</p><div class="footer-address">2526 White Hill Rd, Sanford, NC 27330<br>(919) 888-4949</div></div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="deals.html">Today's Deals</a></li></ul></div>
+      <div class="footer-col"><h4>Info</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Hours</h4><ul><li><a href="contact.html">Mon–Fri: 7am–10pm</a></li><li><a href="contact.html">Sat–Sun: 8am–9pm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 Sanford Express Mart.</div><div class="footer-copy">Privacy Policy · Terms</div></div>
+  </div>
+</footer>
+
+<script>
+const items=[
+  {id:1,name:"Energy Drink 2-Pack",price:4.00,img:"https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=200&q=70"},
+  {id:2,name:"Road Trip Snack Pack",price:5.99,img:"https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=200&q=70"},
+  {id:3,name:"Propane Tank Refill",price:14.99,img:"https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=200&q=70"},
+  {id:4,name:"Water 24-Pack",price:5.99,img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=200&q=70"},
+  {id:5,name:"Whole Milk Gallon",price:4.29,img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200&q=70"},
+  {id:6,name:"Coca-Cola 6-Pack",price:5.49,img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=200&q=70"},
+  {id:7,name:"Lays Chips Family Bag",price:2.49,img:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=200&q=70"},
+  {id:8,name:"Eggs – 12 Count",price:3.49,img:"https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=200&q=70"},
+];
+let cart={};
+let method='pickup';
+const DELIVERY_FEE=3.99;
+
+function renderQuick(){
+  document.getElementById('quickGrid').innerHTML=items.map(i=>`
+    <div class="quick-card">
+      <img class="quick-img" src="${i.img}" alt="${i.name}" loading="lazy"/>
+      <div class="quick-info">
+        <div class="quick-name">${i.name}</div>
+        <div class="quick-price">$${i.price.toFixed(2)}</div>
+      </div>
+      <button class="quick-add" onclick="addItem(${i.id})">+</button>
+    </div>
+  `).join('');
+}
+
+function addItem(id){
+  cart[id]=(cart[id]||0)+1;
+  updateSummary();
+}
+
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
+  updateSummary();
+}
+
+function updateSummary(){
+  const el=document.getElementById('summaryItems');
+  const keys=Object.keys(cart);
+  if(!keys.length){el.innerHTML='<div class="summary-empty">No items yet.<br>Add something above!</div>';document.getElementById('subtotal').textContent='$0.00';document.getElementById('orderTotal').textContent='$0.00';document.getElementById('checkoutBtn').disabled=true;return}
+  document.getElementById('checkoutBtn').disabled=false;
+  let sub=0;
+  el.innerHTML=keys.map(id=>{
+    const item=items.find(i=>i.id==id);
+    sub+=item.price*cart[id];
+    return `<div class="summary-item">
+      <div><div class="s-item-name">${item.name}</div>
+      <div class="s-item-qty"><button class="s-qty-btn" onclick="changeQty(${id},-1)">−</button>${cart[id]}<button class="s-qty-btn" onclick="changeQty(${id},1)">+</button></div></div>
+      <div class="s-item-price">$${(item.price*cart[id]).toFixed(2)}</div>
+    </div>`;
+  }).join('');
+  const fee=method==='delivery'?DELIVERY_FEE:0;
+  document.getElementById('subtotal').textContent='$'+sub.toFixed(2);
+  document.getElementById('orderTotal').textContent='$'+(sub+fee).toFixed(2);
+  localStorage.setItem('sem_cart',JSON.stringify(cart));
+  localStorage.setItem('sem_items',JSON.stringify(items));
+}
+
+function setMethod(m){
+  method=m;
+  document.getElementById('pickupBtn').classList.toggle('active',m==='pickup');
+  document.getElementById('deliveryBtn').classList.toggle('active',m==='delivery');
+  document.getElementById('deliveryLabel').textContent=m==='delivery'?'Delivery fee':'Pickup fee';
+  document.getElementById('deliveryFee').textContent=m==='delivery'?'$3.99':'Free';
+  document.getElementById('deliveryFee').style.color=m==='delivery'?'var(--text-1)':'var(--green)';
+  document.getElementById('pickupNotice').innerHTML=m==='delivery'
+    ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Local delivery</strong> — Typically 20–35 minutes. Powered by DoorDash Drive.</span>'
+    :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span><strong>Pickup at 2526 White Hill Rd</strong> — Ready in ~15 minutes after placing your order.</span>';
+  localStorage.setItem('sem_method',m);
+  updateSummary();
+}
+
+function goCheckout(){
+  if(!Object.keys(cart).length)return;
+  localStorage.setItem('sem_method',method);
+  window.location.href='checkout.html';
+}
+
+renderQuick();
+document.getElementById('checkoutBtn').disabled=true;
+try{const s=localStorage.getItem('sem_cart');if(s){cart=JSON.parse(s);updateSummary()}}catch(e){}
+
+const ham=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu'),mc=document.getElementById('mobileClose');
+ham.addEventListener('click',()=>{mm.classList.toggle('open');ham.classList.toggle('active');document.body.style.overflow=mm.classList.contains('open')?'hidden':''});
+mc.addEventListener('click',()=>{mm.classList.remove('open');ham.classList.remove('active');document.body.style.overflow=''});
+</script>
+</body>
+</html>

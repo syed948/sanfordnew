@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanford Express Mart | Convenience Store · Sanford, NC</title>
+<meta name="description" content="Your neighborhood convenience store in Sanford, NC. Snacks, beverages, grocery, tobacco, propane & more at 2526 White Hill Rd. Open 7 days. Order pickup in 15 min." />
+<meta name="keywords" content="convenience store sanford nc, propane sanford nc, snacks beverages grocery sanford, white hill rd store" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange:    #E8450A;
+  --orange-lt: #FFF3EE;
+  --orange-bd: #FBBFA0;
+  --amber:     #F5A623;
+  --green:     #1a8c54;
+  --green-lt:  #EDFAF3;
+  --green-bd:  #A3DFC0;
+  --white:     #ffffff;
+  --off-white: #FAFAF7;
+  --surface:   #F4F1ED;
+  --border:    #EDECEA;
+  --border2:   #E0DDD8;
+  --text-1:    #1a1a1a;
+  --text-2:    #5a5a5a;
+  --text-3:    #999999;
+  --text-4:    #cccccc;
+  --font-head: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--text-1);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════ */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 10px;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(28px, 4vw, 38px); color: var(--text-1);
+  line-height: 1.15; letter-spacing: -0.5px;
+}
+.section-title em { color: var(--orange); font-style: normal; }
+.btn-primary {
+  background: var(--orange); color: #fff; border: none;
+  font-size: 14px; font-weight: 700; padding: 13px 26px;
+  border-radius: 100px; transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: #d03d08; transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--white); color: var(--text-1);
+  border: 1.5px solid var(--border2); font-size: 14px; font-weight: 500;
+  padding: 12px 24px; border-radius: 100px;
+  transition: border-color 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--orange); transform: translateY(-1px); }
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 100px;
+  letter-spacing: 0.8px; text-transform: uppercase;
+}
+.tag-red   { background: var(--orange-lt); color: var(--orange); border: 1px solid var(--orange-bd); }
+.tag-green { background: var(--green-lt);  color: var(--green);  border: 1px solid var(--green-bd); }
+.tag-amber { background: #FFF8ED; color: #B87A10; border: 1px solid #F5D68A; }
+
+/* ═══════════════════════════════════════
+   ANNOUNCEMENT BAR
+═══════════════════════════════════════ */
+.announcement-bar {
+  background: var(--orange); padding: 9px 0;
+  overflow: hidden; white-space: nowrap;
+}
+.announcement-bar .track {
+  display: inline-flex; gap: 48px; animation: marquee 22s linear infinite;
+}
+.announcement-bar .track span {
+  font-size: 11px; font-weight: 700; color: #fff;
+  text-transform: uppercase; letter-spacing: 1.4px;
+  display: flex; align-items: center; gap: 10px;
+}
+.announcement-bar .track span::after {
+  content: ''; width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+.navbar {
+  background: #fff; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px; gap: 16px;
+}
+.nav-logo {
+  font-family: var(--font-head); font-weight: 800; font-size: 16px;
+  color: var(--text-1); letter-spacing: 0px; white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-logo em { color: var(--orange); font-style: normal; }
+.nav-links {
+  display: flex; gap: 6px; align-items: center;
+}
+.nav-links a {
+  font-size: 13px; color: var(--text-2); font-weight: 400;
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--orange); background: var(--orange-lt); }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.open-pill {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  border-radius: 100px; padding: 5px 13px;
+  font-size: 11px; color: var(--orange); font-weight: 600;
+}
+.open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 6px; cursor: pointer;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-1); border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none; position: fixed; inset: 0; top: 0;
+  background: #fff; z-index: 999; padding: 100px 32px 32px;
+  flex-direction: column; gap: 8px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-head); font-size: 22px; font-weight: 700;
+  color: var(--text-1); padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.mobile-menu a:hover { color: var(--orange); }
+.mobile-menu .m-cta { margin-top: 16px; }
+.mobile-close {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--surface); border: none; width: 40px; height: 40px;
+  border-radius: 50%; font-size: 20px; color: var(--text-1);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: clamp(480px, 70vh, 620px);
+  display: flex; align-items: flex-end;
+}
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; filter: brightness(0.52);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    108deg,
+    rgba(255,248,243,0.96) 0%,
+    rgba(255,248,243,0.88) 38%,
+    rgba(255,248,243,0.35) 68%,
+    rgba(255,248,243,0) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: clamp(32px, 6vw, 64px);
+  padding-bottom: clamp(48px, 8vw, 80px);
+  max-width: 620px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  border-radius: 100px; padding: 6px 14px;
+  font-size: 11px; color: var(--orange); font-weight: 600;
+  letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(34px, 5.5vw, 54px);
+  line-height: 1.08; letter-spacing: -1px; color: var(--text-1);
+  margin-bottom: 16px;
+}
+.hero h1 em { color: var(--orange); font-style: normal; display: block; }
+.hero-sub {
+  font-size: clamp(14px, 2vw, 16px); color: var(--text-2);
+  line-height: 1.65; margin-bottom: 30px; font-weight: 300;
+  max-width: 460px;
+}
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-stats {
+  position: absolute; bottom: clamp(32px, 6vw, 64px);
+  right: clamp(24px, 5vw, 56px); z-index: 2;
+  display: flex; gap: 14px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.94); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 18px;
+  text-align: center; box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+}
+.hero-stat-n {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: 22px; color: var(--orange); line-height: 1;
+}
+.hero-stat-l {
+  font-size: 10px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.8px; margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════
+   TRUST BAR
+═══════════════════════════════════════ */
+.trust-bar {
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.trust-bar .container {
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap;
+  gap: 0; padding: 0;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 16px;
+}
+.trust-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.trust-icon svg {
+  width: 16px; height: 16px; fill: none; stroke: var(--orange);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.trust-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--text-1); }
+.trust-text span   { font-size: 11px; color: var(--text-3); }
+.trust-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   CATEGORIES
+═══════════════════════════════════════ */
+.categories-section { padding: 72px 0; background: var(--off-white); }
+.categories-section .section-title { margin-bottom: 36px; }
+.categories-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+}
+.cat-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  position: relative; height: 160px; cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.cat-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.6); transition: filter 0.3s;
+}
+.cat-card:hover img { filter: brightness(0.72); }
+.cat-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(20,10,5,0.88) 0%, transparent 55%);
+}
+.cat-card-label {
+  position: absolute; bottom: 13px; left: 14px;
+  font-family: var(--font-head); font-weight: 700;
+  font-size: 13px; color: #fff; letter-spacing: 0px;
+}
+
+/* ═══════════════════════════════════════
+   DEALS
+═══════════════════════════════════════ */
+.deals-section { padding: 72px 0; background: #fff; }
+.deals-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; flex-wrap: wrap;
+  gap: 16px; margin-bottom: 36px;
+}
+.deals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.deal-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); overflow: hidden;
+  cursor: pointer; transition: transform 0.25s, box-shadow 0.25s, border-color 0.2s;
+}
+.deal-card:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-lg);
+  border-color: var(--orange-bd);
+}
+.deal-card-img {
+  height: 190px; width: 100%; object-fit: cover; display: block;
+}
+.deal-card-body { padding: 18px 20px 22px; }
+.deal-card-name {
+  font-family: var(--font-head); font-weight: 700; font-size: 16px;
+  color: var(--text-1); margin: 8px 0 6px;
+}
+.deal-card-desc { font-size: 12px; color: var(--text-3); margin-bottom: 16px; line-height: 1.5; }
+.deal-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.deal-price { font-family: var(--font-head); font-weight: 800; font-size: 20px; color: var(--orange); }
+.deal-orig  { font-size: 12px; color: var(--text-4); text-decoration: line-through; margin-left: 6px; }
+.add-btn {
+  background: var(--orange); color: #fff; border: none;
+  font-size: 12px; font-weight: 700; padding: 9px 18px;
+  border-radius: 100px; transition: background 0.2s, transform 0.15s;
+  font-family: var(--font-body);
+}
+.add-btn:hover { background: #d03d08; transform: scale(1.04); }
+
+/* ═══════════════════════════════════════
+   ABOUT / SPLIT SECTION
+═══════════════════════════════════════ */
+.about-section { padding: 80px 0; background: var(--off-white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-img-wrap {
+  border-radius: var(--radius-xl); overflow: hidden;
+  height: 440px; box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-badge {
+  position: absolute; bottom: 20px; left: 20px;
+  background: rgba(255,255,255,0.95); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 16px;
+  box-shadow: var(--shadow-md); backdrop-filter: blur(8px);
+}
+.about-img-badge strong {
+  display: block; font-family: var(--font-head); font-weight: 800;
+  font-size: 18px; color: var(--orange);
+}
+.about-img-badge span { font-size: 11px; color: var(--text-3); }
+.about-body .section-title { margin-bottom: 22px; }
+.feature-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 32px; }
+.feature-item { display: flex; gap: 14px; align-items: flex-start; }
+.feature-ic {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.feature-ic svg {
+  width: 17px; height: 17px; fill: none; stroke: var(--orange);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.feature-item strong { display: block; font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 3px; }
+.feature-item span   { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════ */
+.how-section { padding: 72px 0; background: var(--orange); }
+.how-section .section-label { color: rgba(255,255,255,0.7); }
+.how-section .section-title { color: #fff; margin-bottom: 48px; }
+.how-section .section-title em { color: rgba(255,255,255,0.55); font-style: italic; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.step-card {
+  background: rgba(255,255,255,0.12); border-radius: var(--radius-lg);
+  padding: 32px 28px; position: relative;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.step-num {
+  font-family: var(--font-head); font-weight: 800; font-size: 44px;
+  color: rgba(255,255,255,0.15); line-height: 1; margin-bottom: 16px;
+}
+.step-title {
+  font-family: var(--font-head); font-weight: 700; font-size: 17px;
+  color: #fff; margin-bottom: 8px;
+}
+.step-desc { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.6; }
+.step-icon {
+  position: absolute; top: 28px; right: 28px;
+  width: 42px; height: 42px; border-radius: 11px;
+  background: rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.step-icon svg {
+  width: 19px; height: 19px; fill: none; stroke: #fff;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ═══════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════ */
+.reviews-section { padding: 72px 0; background: #fff; }
+.reviews-intro { text-align: center; margin-bottom: 48px; }
+.overall-rating {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-top: 12px;
+}
+.stars-big { font-size: 22px; color: var(--amber); letter-spacing: 2px; }
+.rating-num { font-family: var(--font-head); font-weight: 800; font-size: 20px; color: var(--text-1); }
+.rating-count { font-size: 13px; color: var(--text-3); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 24px;
+}
+.review-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+.review-text {
+  font-size: 14px; color: var(--text-2); line-height: 1.7;
+  margin-bottom: 18px; font-style: italic; font-weight: 300;
+}
+.reviewer { display: flex; align-items: center; gap: 10px; }
+.reviewer-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--orange);
+  font-family: var(--font-head); flex-shrink: 0;
+}.reviewer-name { font-size: 13px; font-weight: 600; color: var(--text-1); }
+.reviewer-source { font-size: 11px; color: var(--text-4); }
+
+/* ═══════════════════════════════════════
+   SMS / LOYALTY SECTION
+═══════════════════════════════════════ */
+.sms-section { padding: 72px 0; background: var(--off-white); }
+.sms-inner {
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  border-radius: var(--radius-xl); padding: 56px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.sms-body .section-title { margin-bottom: 10px; }
+.sms-desc { font-size: 15px; color: var(--text-2); margin-bottom: 24px; line-height: 1.6; }
+.sms-form { display: flex; gap: 10px; max-width: 400px; }
+.sms-input {
+  flex: 1; border: 1.5px solid var(--orange-bd); background: #fff;
+  border-radius: 100px; padding: 13px 20px; font-size: 14px;
+  color: var(--text-1); outline: none; font-family: var(--font-body);
+  transition: border-color 0.2s;
+}
+.sms-input::placeholder { color: var(--text-4); }
+.sms-input:focus { border-color: var(--orange); }
+.sms-note { font-size: 11px; color: var(--text-3); margin-top: 10px; line-height: 1.5; }
+.loyalty-cards { display: flex; flex-direction: column; gap: 14px; }
+.loyalty-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.loyalty-ic {
+  width: 42px; height: 42px; border-radius: 11px;
+  background: var(--orange-lt); border: 1px solid var(--orange-bd);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 20px;
+}
+.loyalty-card strong { display: block; font-size: 14px; font-weight: 600; color: var(--text-1); }
+.loyalty-card span   { font-size: 12px; color: var(--text-3); }
+
+/* ═══════════════════════════════════════
+   LOCATION / MAP SECTION
+═══════════════════════════════════════ */
+.location-section { padding: 72px 0; background: #fff; }
+.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.map-embed {
+  border-radius: var(--radius-xl); overflow: hidden;
+  box-shadow: var(--shadow-md); border: 1px solid var(--border); height: 360px;
+}
+.map-embed iframe { width: 100%; height: 100%; border: 0; }
+.location-info { display: flex; flex-direction: column; gap: 24px; }
+.info-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px 24px;
+}
+.info-card h3 {
+  font-family: var(--font-head); font-weight: 700; font-size: 15px;
+  color: var(--text-1); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.info-card h3 svg {
+  width: 16px; height: 16px; fill: none; stroke: var(--orange);
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hours-row { display: flex; flex-direction: column; gap: 2px; }
+.hours-day { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+.hours-time { font-size: 14px; font-weight: 500; color: var(--text-1); }
+.hours-time.open { color: var(--green); }
+.contact-list { display: flex; flex-direction: column; gap: 10px; }
+.contact-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-1); }
+.contact-row svg {
+  width: 15px; height: 15px; fill: none; stroke: var(--orange);
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   CTA BAND
+═══════════════════════════════════════ */
+.cta-band {
+  background: var(--orange-lt); border-top: 1px solid var(--orange-bd);
+  border-bottom: 1px solid var(--orange-bd); padding: 56px 0;
+}
+.cta-band .container {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.cta-band-title {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(20px, 2.8vw, 28px); color: var(--text-1);
+  line-height: 1.2; max-width: 520px;
+}
+.cta-band-sub { font-size: 14px; color: var(--text-2); margin-top: 6px; }
+.cta-band-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: #fff; border-top: 1px solid var(--border);
+  padding: 56px 0 28px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 40px;
+}
+.footer-logo {
+  font-family: var(--font-head); font-weight: 800; font-size: 16px;
+  color: var(--text-1); margin-bottom: 12px; letter-spacing: 0px;
+}
+.footer-logo em { color: var(--orange); font-style: normal; }
+.footer-desc { font-size: 13px; color: var(--text-3); line-height: 1.7; margin-bottom: 16px; }
+.footer-address { font-size: 12px; color: var(--text-4); line-height: 1.9; }
+.footer-col h4 {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--text-4); margin-bottom: 16px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 13px; color: var(--text-3); transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--orange); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 12px; color: var(--text-4); }
+
+/* ═══════════════════════════════════════
+   MOBILE RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-stats { display: none; }
+}
+
+@media (max-width: 860px) {
+  .trust-bar .container { justify-content: center; }
+  .trust-divider { display: none; }
+  .trust-item { flex: 1 1 45%; justify-content: center; border-bottom: 1px solid var(--border); }
+  .trust-item:last-child, .trust-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+  .deals-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img-wrap { height: 280px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 12px; }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .sms-inner { grid-template-columns: 1fr; padding: 36px; }
+  .location-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .nav-links, .nav-right .open-pill, .nav-right .btn-secondary { display: none; }
+  .hamburger { display: flex; }
+  .navbar .container { height: 60px; }
+
+  .hero { min-height: 520px; }
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255,248,243,0.78) 0%,
+      rgba(255,248,243,0.92) 50%,
+      rgba(255,248,243,0.98) 100%
+    );
+  }
+  .hero-content { padding: 24px 20px 48px; max-width: 100%; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn-primary, .hero-btns .btn-secondary { width: 100%; justify-content: center; }
+
+  .announcement-bar .track span { font-size: 10px; }
+
+  .categories-section { padding: 48px 0; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .cat-card { height: 130px; }
+
+  .deals-section { padding: 48px 0; }
+  .deals-grid { grid-template-columns: 1fr; }
+
+  .about-section { padding: 48px 0; }
+
+  .how-section { padding: 48px 0; }
+
+  .reviews-section { padding: 48px 0; }
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  .sms-section { padding: 48px 0; }
+  .sms-inner { padding: 28px 24px; }
+  .sms-form { flex-direction: column; }
+  .sms-input { border-radius: var(--radius-md); }
+  .sms-form .btn-primary { border-radius: var(--radius-md); justify-content: center; }
+
+  .location-section { padding: 48px 0; }
+  .map-embed { height: 260px; }
+
+  .cta-band { padding: 40px 0; }
+  .cta-band-btns { flex-direction: column; width: 100%; }
+  .cta-band-btns .btn-primary,
+  .cta-band-btns .btn-secondary { justify-content: center; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  footer { padding: 40px 0 24px; }
+}
+
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+.fade-up:nth-child(5) { transition-delay: 0.4s; }
+.fade-up:nth-child(6) { transition-delay: 0.5s; }
+</style>
+</head>
+
+<body>
+
+<!-- ── ANNOUNCEMENT BAR ─────────────────────────── -->
+<div class="announcement-bar" aria-label="Promotions">
+  <div class="track" aria-hidden="true">
+    <span>Today: 2 Energy Drinks for $4.00</span>
+    <span>Propane Refills Available Now</span>
+    <span>Snack Pack Bundle — $5.99</span>
+    <span>Open 7 Days a Week</span>
+    <span>Pickup Ready in 15 Minutes</span>
+    <span>Today: 2 Energy Drinks for $4.00</span>
+    <span>Propane Refills Available Now</span>
+    <span>Snack Pack Bundle — $5.99</span>
+    <span>Open 7 Days a Week</span>
+    <span>Pickup Ready in 15 Minutes</span>
+  </div>
+</div>
+
+<!-- ── NAVBAR ───────────────────────────────────── -->
+<header>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="#" class="nav-logo">SANFORD <em>EXPRESS</em> MART</a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#order">Order Online</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="open-pill"><div class="open-dot"></div>Open Now</div>
+        <a href="tel:9198884949" class="btn-secondary">Call Us</a>
+        <a href="#order" class="btn-primary">Order Pickup</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── MOBILE MENU ──────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#home"  onclick="closeMobileMenu()">Home</a>
+  <a href="#shop"  onclick="closeMobileMenu()">Shop</a>
+  <a href="#deals" onclick="closeMobileMenu()">Deals</a>
+  <a href="#order" onclick="closeMobileMenu()">Order Online</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+    <a href="#order" class="btn-primary m-cta" onclick="closeMobileMenu()" style="justify-content:center">Order Pickup Now</a>
+    <a href="tel:9198884949" class="btn-secondary" style="justify-content:center">Call (919) 888-4949</a>
+  </div>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<section class="hero" id="home" aria-label="Hero">
+  <img
+    class="hero-img"
+    src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1600&q=80"
+    alt="Sanford Express Mart interior"
+    loading="eager"
+  />
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag"><div class="open-dot"></div>Sanford, NC · 2526 White Hill Rd</div>
+    <h1>Your Neighborhood<br>Store, <em>Open Late.</em></h1>
+    <p class="hero-sub">Snacks, beverages, fresh groceries, tobacco, and propane — all under one roof. Order pickup in 15 minutes or walk right in anytime.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Order Pickup Now
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-hidden="true">
+    <div class="hero-stat"><div class="hero-stat-n">7</div><div class="hero-stat-l">Days Open</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">15m</div><div class="hero-stat-l">Pickup Ready</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">★4.8</div><div class="hero-stat-l">Google Rating</div></div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ─────────────────────────────────── -->
+<div class="trust-bar" aria-label="Store features">
+  <div class="container">
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="trust-text"><strong>Google Verified</strong><span>Official business listing</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="trust-text"><strong>Pickup in 15 Min</strong><span>Order ahead, skip the wait</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div class="trust-text"><strong>Cards + Apple Pay</strong><span>All major payments accepted</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="trust-text"><strong>Family Owned</strong><span>Proudly serving Sanford</span></div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div class="trust-text"><strong>(919) 888-4949</strong><span>Call or text anytime</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CATEGORIES ────────────────────────────────── -->
+<section class="categories-section" id="shop" aria-labelledby="cat-heading">
+  <div class="container">
+    <span class="section-label">Browse by category</span>
+    <h2 class="section-title" id="cat-heading">What Are You <em>Looking For?</em></h2>
+    <div class="categories-grid">
+      <a href="#deals" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&q=75" alt="Snacks aisle" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Snacks</div>
+      </a>
+      <a href="#deals" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=400&q=75" alt="Beverages" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Beverages</div>
+      </a>
+      <a href="#deals" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=75" alt="Grocery items" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Grocery</div>
+      </a>
+      <a href="#deals" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=400&q=75" alt="Tobacco products" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Tobacco</div>
+      </a>
+      <a href="#contact" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75" alt="Propane tanks" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Propane</div>
+      </a>
+      <a href="#deals" class="cat-card fade-up">
+        <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=400&q=75" alt="Daily essentials" loading="lazy"/>
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-label">Essentials</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEALS ─────────────────────────────────────── -->
+<section class="deals-section" id="deals" aria-labelledby="deals-heading">
+  <div class="container">
+    <div class="deals-header">
+      <div>
+        <span class="section-label">Limited-time offers</span>
+        <h2 class="section-title" id="deals-heading">Today's <em>Hot Deals</em></h2>
+      </div>
+      <a href="#contact" class="btn-secondary" style="align-self:flex-end">See All Deals →</a>
+    </div>
+    <div class="deals-grid">
+      <div class="deal-card fade-up">
+        <img class="deal-card-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=75" alt="Energy drinks 2-pack" loading="lazy"/>
+        <div class="deal-card-body">
+          <span class="tag tag-red">Today Only</span>
+          <div class="deal-card-name">Energy Drink 2-Pack</div>
+          <div class="deal-card-desc">Monster, Red Bull, or Celsius — your pick. While supplies last.</div>
+          <div class="deal-card-footer">
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <span class="deal-price">$4.00</span>
+              <span class="deal-orig">$5.98</span>
+            </div>
+            <button class="add-btn" onclick="handleOrder()">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-card-img" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=75" alt="Road trip snack bundle" loading="lazy"/>
+        <div class="deal-card-body">
+          <span class="tag tag-amber">Bundle Deal</span>
+          <div class="deal-card-name">Road Trip Snack Pack</div>
+          <div class="deal-card-desc">Chips + drink + candy + gum. The perfect on-the-go combo.</div>
+          <div class="deal-card-footer">
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <span class="deal-price">$5.99</span>
+              <span class="deal-orig">$8.50</span>
+            </div>
+            <button class="add-btn" onclick="handleOrder()">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="deal-card fade-up">
+        <img class="deal-card-img" src="https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=600&q=75" alt="Propane tank refill" loading="lazy"/>
+        <div class="deal-card-body">
+          <span class="tag tag-green">This Week</span>
+          <div class="deal-card-name">Propane Tank Refill</div>
+          <div class="deal-card-desc">20 lb tank refills. Fill your own — no exchange needed.</div>
+          <div class="deal-card-footer">
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <span class="deal-price">$14.99</span>
+              <span class="deal-orig">$18.00</span>
+            </div>
+            <button class="add-btn" onclick="handleOrder()">Reserve Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────── -->
+<section class="about-section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <img src="https://images.unsplash.com/photo-1567528755092-57de5c2cd0da?w=800&q=80" alt="Sanford Express Mart store front" loading="lazy"/>
+        <div class="about-img-badge">
+          <strong>★ 4.8</strong>
+          <span>Google Rating · 52+ Reviews</span>
+        </div>
+      </div>
+      <div class="about-body fade-up">
+        <span class="section-label">Why choose us</span>
+        <h2 class="section-title" id="about-heading">More Than Just a <em>Corner Store</em></h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-ic">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <div>
+              <strong>Order ahead for pickup</strong>
+              <span>Browse online, pay in advance, and your order is ready in 15 minutes — no waiting in line.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ic">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <strong>Sanford's propane headquarters</strong>
+              <span>Tank refills, exchanges, and accessories. The most reliable propane stop in Lee County.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ic">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <strong>Loyalty rewards program</strong>
+              <span>Every purchase earns points. Regulars get exclusive weekly deals before anyone else.</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ic">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Always stocked, always fresh</strong>
+              <span>Daily restocking ensures you find what you need — from breakfast staples to late-night snacks.</span>
+            </div>
+          </div>
+        </div>
+        <a href="#shop" class="btn-primary">Shop the Store</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────── -->
+<section class="how-section" id="order" aria-labelledby="how-heading">
+  <div class="container">
+    <span class="section-label">Simple process</span>
+    <h2 class="section-title" id="how-heading">Ordering is <em>Easy</em></h2>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div class="step-title">Browse & Add to Cart</div>
+        <div class="step-desc">Browse our full product selection online. Add what you need to your cart — no account required.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="step-title">Choose Pickup or Delivery</div>
+        <div class="step-desc">Select in-store pickup (ready in 15 min) or local delivery. We'll confirm your order by text.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="step-title">Pay & Pick Up</div>
+        <div class="step-desc">Pay online or at the counter. Card, Apple Pay, Google Pay, or cash — your choice. We'll have it ready.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="tel:9198884949" class="btn-secondary" style="background:rgba(255,255,255,0.9);color:#1a1a1a;border-color:rgba(255,255,255,0.5)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Or just call us: (919) 888-4949
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ────────────────────────────────────── -->
+<section class="reviews-section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="reviews-intro">
+      <span class="section-label">Customer reviews</span>
+      <h2 class="section-title" id="reviews-heading">What Sanford <em>Residents Say</em></h2>
+      <div class="overall-rating">
+        <div class="stars-big">★★★★★</div>
+        <span class="rating-num">4.8</span>
+        <span class="rating-count">· 52 Google reviews</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best convenience store I've been to in Sanford. They always have propane ready, prices are fair, and the staff is genuinely friendly. My go-to stop after late shifts."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MT</div>
+          <div><div class="reviewer-name">Marcus T.</div><div class="reviewer-source">Google Review</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Clean store, well-organized, and they actually keep the shelves full. Love that I can order ahead and have my stuff ready when I walk in. Super convenient."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">JR</div>
+          <div><div class="reviewer-name">Jennifer R.</div><div class="reviewer-source">Google Review</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The propane deal alone makes this place worth the drive. Better prices than the big chains and they fill while you wait. Grabbed snacks for the whole family too."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">DK</div>
+          <div><div class="reviewer-name">Derek K.</div><div class="reviewer-source">Google Review</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="https://g.page/r/" target="_blank" rel="noopener" class="btn-secondary">Leave Us a Google Review ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SMS / LOYALTY ──────────────────────────────── -->
+<section class="sms-section" aria-labelledby="sms-heading">
+  <div class="container">
+    <div class="sms-inner">
+      <div class="sms-body fade-up">
+        <span class="section-label">Stay in the loop</span>
+        <h2 class="section-title" id="sms-heading">Get Weekly <em>Deals on Your Phone</em></h2>
+        <p class="sms-desc">Be the first to know about new offers, propane specials, and bundle deals. Text alerts only — no spam, ever.</p>
+        <form class="sms-form" onsubmit="handleSMS(event)">
+          <input class="sms-input" type="tel" placeholder="Your mobile number" aria-label="Mobile number" />
+          <button type="submit" class="btn-primary">Join Now</button>
+        </form>
+        <p class="sms-note">By submitting you agree to receive SMS marketing messages. Msg &amp; data rates may apply. Reply STOP to cancel at any time.</p>
+      </div>
+      <div class="loyalty-cards fade-up">
+        <div class="loyalty-card">
+          <div class="loyalty-ic">🎯</div>
+          <div><strong>Loyalty Punch Card</strong><span>Every 10th item free — no app needed</span></div>
+        </div>
+        <div class="loyalty-card">
+          <div class="loyalty-ic">⚡</div>
+          <div><strong>Flash Deals</strong><span>SMS-only offers every Monday morning</span></div>
+        </div>
+        <div class="loyalty-card">
+          <div class="loyalty-ic">🎁</div>
+          <div><strong>Birthday Reward</strong><span>Free item on your birthday week</span></div>
+        </div>
+        <div class="loyalty-card">
+          <div class="loyalty-ic">🔥</div>
+          <div><strong>Propane Alerts</strong><span>Get notified when seasonal deals drop</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION / HOURS ───────────────────────────── -->
+<section class="location-section" id="contact" aria-labelledby="location-heading">
+  <div class="container">
+    <span class="section-label">Find us</span>
+    <h2 class="section-title" id="location-heading" style="margin-bottom:36px">Hours &amp; <em>Location</em></h2>
+    <div class="location-grid">
+      <div class="map-embed fade-up">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.123456789!2d-79.17!3d35.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSanford+Express+Mart!5e0!3m2!1sen!2sus!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Sanford Express Mart location map"
+        ></iframe>
+      </div>
+      <div class="location-info fade-up">
+        <div class="info-card">
+          <h3>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Store Hours
+          </h3>
+          <div class="hours-grid">
+            <div class="hours-row">
+              <span class="hours-day">Monday – Friday</span>
+              <span class="hours-time">7:00 AM – 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">8:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time">8:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Today's Status</span>
+              <span class="hours-time open">● Open Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Contact &amp; Address
+          </h3>
+          <div class="contact-list">
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              2526 White Hill Rd, Sanford, NC 27330
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:9198884949" style="color:var(--orange);font-weight:500">(919) 888-4949</a>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              store@sanfordexpressmart.com
+            </div>
+          </div>
+        </div>
+        <a
+          href="https://maps.google.com/?q=2526+White+Hill+Rd,+Sanford,+NC+27330"
+          target="_blank" rel="noopener"
+          class="btn-primary"
+          style="width:100%;justify-content:center"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BAND ───────────────────────────────────── -->
+<div class="cta-band">
+  <div class="container">
+    <div>
+      <div class="cta-band-title">Ready to Order? Pickup in 15 minutes at White Hill Rd.</div>
+      <div class="cta-band-sub">2526 White Hill Rd, Sanford NC · Open 7 days a week</div>
+    </div>
+    <div class="cta-band-btns">
+      <a href="#order" class="btn-primary">Order Pickup Now</a>
+      <a href="tel:9198884949" class="btn-secondary">Call (919) 888-4949</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">SANFORD <em>EXPRESS</em> MART</div>
+        <p class="footer-desc">Your neighborhood convenience store in Sanford, NC. Snacks, beverages, grocery, tobacco, propane and daily essentials — open 7 days a week for the whole community.</p>
+        <div class="footer-address">
+          2526 White Hill Rd, Sanford, NC 27330<br>
+          (919) 888-4949 &nbsp;·&nbsp; store@sanfordexpressmart.com
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">Snacks</a></li>
+          <li><a href="#shop">Beverages</a></li>
+          <li><a href="#shop">Grocery</a></li>
+          <li><a href="#shop">Tobacco</a></li>
+          <li><a href="#shop">Propane</a></li>
+          <li><a href="#shop">Essentials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#deals">Today's Deals</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#sms-section">Loyalty Program</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><a href="#contact">Mon–Fri: 7am–10pm</a></li>
+          <li><a href="#contact">Sat–Sun: 8am–9pm</a></li>
+          <li><a href="#contact" style="color:var(--orange)">● Open Now</a></li>
+        </ul>
+        <div style="margin-top:20px">
+          <h4>Follow Us</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/people/Sanford-express-mart/61550915707246/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Sanford Express Mart. All rights reserved.</div>
+      <div class="footer-copy">Privacy Policy &nbsp;·&nbsp; Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ── Mobile Menu ── */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+
+function openMobileMenu() {
+  mobileMenu.classList.add('open');
+  hamburger.classList.add('active');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+});
+mobileClose.addEventListener('click', closeMobileMenu);
+
+/* ── Scroll Animation ── */
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => observer.observe(el));
+
+/* ── Sticky Nav Shadow ── */
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.boxShadow = window.scrollY > 10
+    ? '0 2px 16px rgba(0,0,0,0.09)'
+    : '0 1px 3px rgba(0,0,0,0.06)';
+}, { passive: true });
+
+/* ── Order Handler ── */
+function handleOrder() {
+  alert('Order system coming soon! For now, please call us at (919) 888-4949 to place your order and pick up in 15 minutes.');
+}
+
+/* ── SMS Form Handler ── */
+function handleSMS(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  if (input.value.trim().length < 7) {
+    input.style.borderColor = '#E8450A';
+    input.focus();
+    return;
+  }
+  input.style.borderColor = '#1a8c54';
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#1a8c54';
+  setTimeout(() => {
+    btn.textContent = 'Join Now';
+    btn.style.background = '';
+    input.value = '';
+    input.style.borderColor = '';
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
